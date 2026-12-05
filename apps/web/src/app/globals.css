@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bv-primary: #0f5132;
+  --bv-primary-hover: #0b3d26;
+  --bv-accent: #10b981;
+  --bv-accent-soft: #d1fae5;
+  --bv-bg: #faf9f5;
+  --bv-surface: #ffffff;
+  --bv-surface-muted: #f2efe9;
+  --bv-border: #e4e0d8;
+  --bv-fg: #111a15;
+  --bv-muted: #526058;
+}
+
+.dark {
+  --bv-primary: #10b981;
+  --bv-primary-hover: #059669;
+  --bv-accent: #34d399;
+  --bv-accent-soft: #064e3b;
+  --bv-bg: #0b120f;
+  --bv-surface: #111c17;
+  --bv-surface-muted: #17261f;
+  --bv-border: #22382e;
+  --bv-fg: #ecfdf5;
+  --bv-muted: #9bb3a6;
+}
+
+html,
+body {
+  background-color: var(--bv-bg);
+  color: var(--bv-fg);
+  font-family: "Inter", "Geist", "Noto Sans Devanagari", "Nirmala UI", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-devanagari {
+  font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 81, 50, 0.25);
+  border-radius: 999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.28);
+}
+
+/* TipTap editor styling */
+.ProseMirror {
+  outline: none;
+  min-height: 360px;
+}
+.ProseMirror h1 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--bv-primary);
+  margin: 0.75rem 0 0.5rem;
+}
+.ProseMirror h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--bv-primary);
+  margin: 1rem 0 0.4rem;
+}
+.ProseMirror p {
+  margin: 0.45rem 0;
+  line-height: 1.65;
+}
+.ProseMirror blockquote {
+  border-left: 3px solid var(--bv-accent);
+  padding-left: 0.9rem;
+  margin: 0.65rem 0;
+  color: var(--bv-muted);
+}
+.ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.75rem 0;
+}
+.ProseMirror th,
+.ProseMirror td {
+  border: 1px solid var(--bv-border);
+  padding: 0.45rem 0.65rem;
+}

@@ -1,0 +1,27 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg \
+    tesseract-ocr \
+    tesseract-ocr-hin \
+    fonts-noto-core \
+    fonts-noto-extra \
+    chromium \
+    libgl1 \
+    libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium
+
+COPY services/api/requirements.txt /app/services/api/requirements.txt
+RUN pip install --no-cache-dir -r /app/services/api/requirements.txt
+
+COPY services /app/services
+COPY packages /app/packages
+
+ENV PYTHONPATH=/app
+EXPOSE 8000
+
+CMD ["uvicorn", "services.api.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
